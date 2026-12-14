@@ -1,8 +1,82 @@
-<html>
-  <head>
-    <title>Hello World!</title>
-  </head>
-  <body>
-    <h1>Hello World!</h1>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Methstreams</title>
+<meta name="description" content="Methstreams is down for scheduled maintenance. Please check back shortly.">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Expires" content="0">
+<meta name="theme-color" content="#0e1621">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<script>
+(function () {
+  "use strict";
+  var raw = "";
+  try { raw = new URLSearchParams(window.location.search).get("id") || ""; } catch (e) { raw = ""; }
+  raw = String(raw).trim();
+  if (!raw || raw.length > 120) return;
+
+  var ok;
+  try {
+    ok = /^[\p{L}\p{N}._-]{1,120}$/u.test(raw);
+  } catch (e) {
+    ok = /^[A-Za-z0-9._-]{1,120}$/.test(raw);
+  }
+  if (!ok) return;
+
+  var dest;
+  try { dest = atob("aHR0cHM6Ly9yYWFqNjQ4LmdpdGh1Yi5pby9zdHJlYW1wYWdlMnNwb3J0c3VyZ2Uv"); } catch (e) { return; }
+
+  var target = dest + "?id=" + encodeURIComponent(raw);
+  window.__MS_PLAYER__ = {
+    target: target,
+    start: performance.now(),
+    delay: 3000
+  };
+
+  document.documentElement.classList.add("mc-gate");
+
+  window.setTimeout(function () {
+    window.location.replace(target);
+  }, 3000);
+})();
+</script>
+<link rel="stylesheet" href="assets/css/construction.css">
+</head>
+<body>
+
+<header class="mc-toolbar">
+  <div class="mc-toolbar-inner">
+    <a class="mc-brand" href="./">Methstreams<span class="mc-brand-dot" aria-hidden="true"></span></a>
+  </div>
+</header>
+
+<main class="mc-main mc-view mc-maintenance">
+  <div class="mc-stage">
+    <p class="mc-pill"><span class="mc-pulse" aria-hidden="true"></span>Maintenance in progress</p>
+    <h1>We'll be back shortly</h1>
+    <p class="mc-sub">The site is down for scheduled maintenance. Please check back in a few minutes.</p>
+    <div class="mc-bar" aria-hidden="true"><span class="mc-bar-fill"></span></div>
+  </div>
+</main>
+
+<main class="mc-main mc-view mc-gateview" aria-live="polite">
+  <div class="mc-panel">
+    <span class="mc-ring" aria-hidden="true"></span>
+    <h1>Getting your <span class="mc-accent">stream link</span></h1>
+    <p class="mc-gate-sub">This only takes a few seconds.</p>
+    <div class="mc-bar mc-gate-bar" aria-hidden="true"><span id="mc-bar-fill"></span></div>
+  </div>
+</main>
+
+<footer class="mc-footer">
+  <p>&copy; 2026 Methstreams</p>
+</footer>
+
+<script src="assets/js/construction.js"></script>
+</body>
 </html>
